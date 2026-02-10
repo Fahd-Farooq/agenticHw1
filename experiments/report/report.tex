@@ -1,0 +1,165 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{array}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{22i-1131}
+\lhead{Agentic AI -- Homework 1}
+\cfoot{\thepage}
+
+\titlespacing*{\section}{0pt}{1.2em}{0.6em}
+\titlespacing*{\subsection}{0pt}{0.8em}{0.4em}
+
+\begin{document}
+
+% ── Title Page ────────────────────────────────────────────────────────────────
+
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+
+{\Large\textbf{FAST National University of Computer and Emerging Sciences}\\[4pt]
+\large Islamabad Campus}
+
+\vspace{1.5cm}
+
+{\LARGE\textbf{Homework 1 -- Phase 1}}\\[10pt]
+{\Large Semantic Search Module}
+
+\vspace{1.5cm}
+
+{\large\textbf{Course:} Agentic AI}\\[6pt]
+{\large\textbf{Section:} C}\\[6pt]
+{\large\textbf{Instructor:} Owais Idrees}
+
+\vspace{1.5cm}
+
+{\large\textbf{Submitted by:}}\\[8pt]
+{\large Fahd Ahmad Farooq}\\[4pt]
+{\large Roll Number: 22i-1131}
+
+\vspace{\fill}
+
+{\large\today}
+
+\end{titlepage}
+
+% ── Report Body ───────────────────────────────────────────────────────────────
+
+\section{Introduction}
+
+This report documents the design and implementation of the Semantic Search Module, which serves as the memory system of an AI Research Assistant. Universities generate a large volume of academic content---lecture notes, course outlines, research summaries, and FAQs---and students often struggle to locate relevant material quickly. The goal of this phase is to build a search engine that retrieves documents based on \textit{meaning} rather than exact keyword matches, using document embeddings and vector databases.
+
+The application is built as a GUI-based tool that allows users to upload datasets, configure embedding models and vector stores, and perform semantic queries with ranked results.
+
+\section{System Architecture}
+
+The application follows a modular architecture with four clearly separated layers, all orchestrated through a Streamlit web interface.
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Data Selection Layer} (\texttt{data\_loader.py}) -- Handles loading text documents either through file upload or by browsing pre-existing files in the \texttt{data/} directory. Documents are parsed, and dataset statistics (count, total size, average/min/max document size) are computed and displayed.
+
+    \item \textbf{Embedding \& Storage Layer} (\texttt{embedding\_manager.py}) -- Generates dense vector representations of document chunks using a user-selected Hugging Face sentence-transformer model. Chunks are produced by \texttt{RecursiveCharacterTextSplitter} with configurable chunk size and overlap. The resulting embeddings are indexed in the user's choice of vector database (FAISS or Chroma) via LangChain and persisted to disk.
+
+    \item \textbf{Retrieval Layer} (\texttt{search\_engine.py}) -- Accepts a natural-language query, embeds it with the same model, and performs a similarity search against the vector store. Results are ranked by a relevance score computed as $\frac{1}{1+d}$, where $d$ is the L2 distance, so higher scores indicate greater semantic similarity.
+
+    \item \textbf{GUI Layer} (\texttt{gui.py}) -- A Streamlit interface that ties the three layers together in a guided three-step workflow: load data, generate embeddings, and search. Configuration options (model, vector store, chunk parameters, top-$k$) are exposed in a sidebar.
+\end{enumerate}
+
+\section{Implementation Details}
+
+\subsection{Technology Stack}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{>{\bfseries}l l}
+\toprule
+Component & Technology \\
+\midrule
+GUI & Streamlit \\
+Embeddings & sentence-transformers via \texttt{langchain-huggingface} \\
+Vector Stores & FAISS (\texttt{faiss-cpu}) and Chroma (\texttt{chromadb}) \\
+Orchestration & LangChain (\texttt{langchain-community}) \\
+Language & Python 3.9+ \\
+\bottomrule
+\end{tabular}
+\caption{Technology stack used in the project.}
+\end{table}
+
+\subsection{Embedding Models}
+
+Four sentence-transformer models are available through the GUI:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{l c l}
+\toprule
+Model & Dimensions & Notes \\
+\midrule
+\texttt{all-MiniLM-L6-v2} & 384 & Lightweight, fast inference \\
+\texttt{all-mpnet-base-v2} & 768 & Highest quality general-purpose \\
+\texttt{paraphrase-MiniLM-L3-v2} & 384 & Optimised for paraphrase detection \\
+\texttt{multi-qa-MiniLM-L6-cos-v1} & 384 & Tuned for question--answer retrieval \\
+\bottomrule
+\end{tabular}
+\caption{Available embedding models and their characteristics.}
+\end{table}
+
+All embeddings are L2-normalised at generation time (\texttt{normalize\_embeddings=True}), which makes the L2 distance directly related to cosine distance and ensures consistent scoring across models.
+
+\subsection{Vector Store Comparison}
+
+\textbf{FAISS} (Facebook AI Similarity Search) stores the index in memory and persists it as a pair of binary files. It is well-suited for fast, exact nearest-neighbour search on moderate-sized corpora.
+
+\textbf{Chroma} is a lightweight embedded vector database that stores data in a persistent SQLite-backed directory. It additionally supports metadata filtering and is easier to inspect and extend.
+
+Both backends are accessed through LangChain's unified \texttt{VectorStore} interface, so switching between them requires no code changes---only a different selection in the GUI.
+
+\subsection{Chunking Strategy}
+
+Documents are split using LangChain's \texttt{RecursiveCharacterTextSplitter}, which tries to split on paragraph and sentence boundaries before falling back to character-level splits. The default chunk size is 500 characters with a 50-character overlap, both configurable via the sidebar.
+
+\section{Testing and Evaluation}
+
+The system was tested with a dataset of 12 academic text documents spanning topics such as machine learning, neural networks, natural language processing, computer vision, reinforcement learning, data structures, database systems, operating systems, computer networks, software engineering, AI history, and deep learning.
+
+\subsection{Sample Queries and Observations}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{4.5cm} p{4cm} p{4.5cm}}
+\toprule
+\textbf{Query} & \textbf{Top Result Source} & \textbf{Observation} \\
+\midrule
+``What is backpropagation?'' & \texttt{neural\_networks.txt} & Correctly retrieves the section on backpropagation and gradient computation. \\
+\addlinespace
+``How do databases handle concurrent transactions?'' & \texttt{database\_systems.txt} & Returns the ACID and concurrency control section. \\
+\addlinespace
+``Explain the transformer architecture'' & \texttt{deep\_learning.txt} & Retrieves the transformer/self-attention paragraph; secondary hits from NLP document. \\
+\addlinespace
+``CPU scheduling algorithms'' & \texttt{operating\_systems.txt} & Accurately identifies FCFS, SJF, and Round Robin content. \\
+\bottomrule
+\end{tabular}
+\caption{Sample queries with observed retrieval results.}
+\end{table}
+
+Across all tests, the system correctly ranked the most semantically relevant document chunk as the top result. Cross-topic leakage (irrelevant documents appearing in results) was minimal and limited to chunks that share genuinely overlapping terminology (e.g., ``neural networks'' appearing in both the NLP and deep learning documents).
+
+\subsection{Model Comparison}
+
+\texttt{all-mpnet-base-v2} produced the highest relevance scores and the sharpest score separation between relevant and irrelevant results, consistent with its larger dimensionality. \texttt{all-MiniLM-L6-v2} offered a good trade-off between quality and speed, with embedding generation completing roughly twice as fast. The \texttt{multi-qa-MiniLM-L6-cos-v1} model performed best on question-style queries, which aligns with its training objective.
+
+\section{Conclusion}
+
+The Semantic Search Module successfully demonstrates meaning-based retrieval over academic text documents. By combining Hugging Face sentence-transformers with LangChain-managed vector stores and a Streamlit GUI, the system satisfies all Phase 1 requirements: dynamic data selection, configurable embedding and storage, top-$k$ semantic retrieval, and comparative evaluation. This module provides the foundation for the AI Research Assistant's memory system that will be extended with intelligent question-answering capabilities in Phase 2.
+
+\end{document}
