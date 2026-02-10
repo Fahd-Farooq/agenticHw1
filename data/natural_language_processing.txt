@@ -1,0 +1,15 @@
+Natural Language Processing
+
+Natural language processing (NLP) is the branch of artificial intelligence concerned with enabling computers to understand, interpret, and generate human language. NLP bridges the gap between human communication and machine computation, making it possible to build systems that interact with text and speech.
+
+Text preprocessing is typically the first step in any NLP pipeline. Tokenization splits raw text into individual words or subword units. Stop-word removal filters out high-frequency words with limited semantic content, such as "the" and "is." Stemming and lemmatization reduce words to their root forms, helping the model treat related word forms as equivalent. More recent approaches use subword tokenization methods like Byte Pair Encoding and WordPiece, which handle out-of-vocabulary words gracefully.
+
+Representing words as dense numerical vectors is central to modern NLP. Word2Vec, introduced by Mikolov et al. in 2013, learns vector representations by predicting surrounding words in a corpus. GloVe constructs vectors from global word co-occurrence statistics. These static embeddings capture semantic relationships: for example, the vector arithmetic king minus man plus woman approximates queen.
+
+Contextual embeddings go further by generating word representations that depend on the surrounding sentence. ELMo produces context-dependent vectors using bidirectional LSTMs. BERT, based on the transformer architecture, pre-trains on masked language modeling and next-sentence prediction, then fine-tunes on downstream tasks like sentiment analysis, named entity recognition, and question answering. GPT models use a left-to-right transformer decoder for language generation.
+
+Key NLP tasks include text classification, machine translation, summarization, information extraction, and dialogue systems. Sentiment analysis determines the emotional tone of a document. Named entity recognition identifies people, organizations, and locations within text. Machine translation converts text from one language to another, with neural machine translation models achieving near-human quality for many language pairs.
+
+Evaluation metrics in NLP include BLEU for translation, ROUGE for summarization, and exact match or F1 for question answering. Benchmark datasets such as GLUE and SuperGLUE provide standardized comparisons across models.
+
+Despite remarkable progress, NLP still faces challenges with ambiguity, sarcasm, low-resource languages, and ensuring fairness and reducing bias in generated text.

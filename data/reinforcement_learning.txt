@@ -1,0 +1,15 @@
+Reinforcement Learning
+
+Reinforcement learning (RL) is a paradigm of machine learning in which an agent learns to make decisions by interacting with an environment. Unlike supervised learning, there are no labeled examples; instead, the agent receives numerical rewards or penalties based on its actions and must discover optimal behavior through trial and error.
+
+The standard formalization is the Markov Decision Process (MDP), defined by a set of states, a set of actions, transition probabilities, a reward function, and a discount factor. At each time step the agent observes the current state, selects an action according to its policy, transitions to a new state, and receives a reward. The goal is to find a policy that maximizes the expected cumulative discounted reward over time.
+
+Value-based methods estimate the value of being in a particular state or taking a particular action. The state-value function V(s) represents the expected return starting from state s and following a given policy. The action-value function Q(s, a) represents the expected return after taking action a in state s. Q-learning is an off-policy algorithm that directly learns the optimal Q-values using the Bellman equation without requiring a model of the environment.
+
+Policy-based methods directly parameterize the policy and optimize it using gradient ascent on expected reward. The REINFORCE algorithm uses Monte Carlo sampling to estimate policy gradients. Actor-critic methods combine both approaches: the actor updates the policy while the critic estimates the value function to reduce variance in the gradient estimates.
+
+Deep reinforcement learning uses neural networks as function approximators for value functions or policies. Deep Q-Networks (DQN) famously achieved superhuman performance on Atari games by combining Q-learning with convolutional neural networks and experience replay. Proximal Policy Optimization (PPO) and Soft Actor-Critic (SAC) are modern algorithms that offer stable and sample-efficient training.
+
+Key challenges in reinforcement learning include the exploration-exploitation tradeoff, where the agent must balance trying new actions with exploiting known good strategies. Sparse reward environments make learning difficult because the agent receives feedback infrequently. Sim-to-real transfer addresses the gap between training in simulation and deploying in the physical world.
+
+Applications of reinforcement learning include robotics, game playing (Go, chess, StarCraft), resource management, recommendation systems, and autonomous navigation.

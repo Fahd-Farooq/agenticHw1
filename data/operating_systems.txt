@@ -1,0 +1,15 @@
+Operating Systems Concepts
+
+An operating system (OS) is system software that manages computer hardware and software resources and provides services to application programs. It acts as an intermediary between users and the computer hardware, abstracting away low-level details and enforcing security and resource sharing.
+
+Process management is a core responsibility of the OS. A process is an instance of a running program, consisting of the program code, current activity (program counter, registers), stack, and data section. The OS creates, schedules, and terminates processes. Multitasking allows multiple processes to share the CPU by rapidly switching between them, creating the illusion of simultaneous execution.
+
+CPU scheduling determines which process runs at any given time. First-Come First-Served (FCFS) is the simplest algorithm but can suffer from the convoy effect. Shortest Job First (SJF) minimizes average waiting time but requires knowing burst times in advance. Round Robin assigns each process a fixed time quantum and cycles through the ready queue, providing fair CPU allocation. Priority scheduling assigns processes different priority levels, with higher-priority processes running first.
+
+Threads are lightweight units of execution within a process. A multi-threaded process can perform multiple tasks concurrently, sharing the same address space. Thread synchronization mechanisms — mutexes, semaphores, and condition variables — prevent race conditions when threads access shared resources. Deadlock occurs when two or more threads are each waiting for resources held by the others; prevention, avoidance, and detection strategies address this problem.
+
+Memory management handles the allocation and deallocation of memory. Virtual memory allows programs to use more memory than physically available by mapping virtual addresses to physical addresses through page tables. Demand paging loads pages into memory only when accessed, and page replacement algorithms (LRU, FIFO, Clock) decide which pages to evict when memory is full.
+
+File systems organize data on storage devices into files and directories. Common file systems include NTFS (Windows), ext4 (Linux), and APFS (macOS). The OS provides system calls for creating, reading, writing, and deleting files, as well as managing permissions and access control.
+
+Input/output management coordinates communication between the CPU and peripheral devices through device drivers, interrupts, and buffering strategies.

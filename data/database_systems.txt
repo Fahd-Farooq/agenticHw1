@@ -1,0 +1,17 @@
+Database Management Systems
+
+A database management system (DBMS) is software that provides a systematic way to create, retrieve, update, and manage data. Databases underpin virtually all modern applications, from web services and mobile apps to enterprise resource planning and scientific research.
+
+The relational model, introduced by Edgar Codd in 1970, organizes data into tables (relations) consisting of rows (tuples) and columns (attributes). Each table has a primary key that uniquely identifies rows. Foreign keys establish relationships between tables, enabling normalized data representations that reduce redundancy.
+
+Structured Query Language (SQL) is the standard interface for interacting with relational databases. Data Definition Language (DDL) commands like CREATE, ALTER, and DROP define schema structures. Data Manipulation Language (DML) commands like SELECT, INSERT, UPDATE, and DELETE operate on the data itself. SQL supports aggregation (GROUP BY, HAVING), joins (INNER, LEFT, RIGHT, FULL), subqueries, and views.
+
+Normalization is the process of organizing tables to minimize redundancy and dependency anomalies. The first three normal forms (1NF, 2NF, 3NF) progressively eliminate partial and transitive dependencies. Boyce-Codd Normal Form (BCNF) handles additional edge cases. Denormalization is sometimes applied deliberately to improve read performance at the cost of some redundancy.
+
+Transaction management ensures data integrity. The ACID properties — atomicity, consistency, isolation, and durability — guarantee that transactions are processed reliably. Concurrency control mechanisms like locking and multiversion concurrency control (MVCC) allow multiple transactions to execute simultaneously without conflicting.
+
+Indexing improves query performance by providing fast lookup paths. B-tree indexes are the most common and support range queries efficiently. Hash indexes are optimized for equality lookups. Full-text indexes enable keyword search across large text fields.
+
+NoSQL databases emerged to address scalability and flexibility needs that relational systems handle less naturally. Document stores (MongoDB) use flexible JSON-like documents. Key-value stores (Redis) provide fast access by key. Column-family stores (Cassandra) optimize for write-heavy workloads. Graph databases (Neo4j) model and query highly connected data.
+
+Choosing between SQL and NoSQL depends on the application's data model, consistency requirements, query patterns, and scale. Many modern architectures use both in a polyglot persistence approach.

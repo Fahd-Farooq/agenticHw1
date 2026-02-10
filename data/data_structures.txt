@@ -1,0 +1,19 @@
+Data Structures and Algorithms
+
+Data structures are fundamental building blocks in computer science that organize and store data to enable efficient access and modification. The choice of data structure directly affects the performance of the algorithms that operate on the data.
+
+Arrays store elements in contiguous memory locations, providing constant-time access by index. However, inserting or deleting elements in the middle requires shifting subsequent elements, resulting in linear time complexity. Dynamic arrays, such as Python lists or Java ArrayLists, automatically resize when capacity is exceeded, amortizing the cost of expansion.
+
+Linked lists consist of nodes where each node holds a value and a pointer to the next node. Singly linked lists allow traversal in one direction; doubly linked lists support bidirectional traversal. Insertion and deletion at a known position take constant time, but random access requires linear traversal.
+
+Stacks follow a last-in, first-out (LIFO) discipline and support push and pop operations in constant time. They are used in function call management, expression evaluation, and backtracking algorithms. Queues follow first-in, first-out (FIFO) ordering and are essential for breadth-first search and task scheduling.
+
+Hash tables map keys to values using a hash function that computes an index into an array of buckets. With a good hash function and load factor management, average-case lookup, insertion, and deletion are constant time. Collision resolution strategies include chaining and open addressing.
+
+Trees are hierarchical structures. Binary search trees maintain the invariant that left children are smaller and right children are larger, enabling logarithmic search in balanced cases. Self-balancing trees such as AVL trees and red-black trees guarantee O(log n) operations by rebalancing after insertions and deletions. Heaps are complete binary trees that support efficient priority queue operations.
+
+Graphs consist of vertices connected by edges and model relationships such as social networks, road maps, and dependency chains. Graph algorithms include depth-first search, breadth-first search, Dijkstra's shortest path, and minimum spanning tree algorithms like Kruskal's and Prim's.
+
+Sorting algorithms arrange elements in order. Comparison-based algorithms such as merge sort and quicksort achieve O(n log n) average time. Non-comparison sorts like counting sort and radix sort can achieve linear time under certain constraints on the input.
+
+Understanding time and space complexity through Big-O notation is essential for choosing appropriate data structures and algorithms for a given problem.

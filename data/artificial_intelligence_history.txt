@@ -1,0 +1,15 @@
+History of Artificial Intelligence
+
+Artificial intelligence (AI) is the study of creating machines that can perform tasks typically requiring human intelligence. Its history spans more than seven decades of research, marked by periods of optimism, setbacks, and transformative breakthroughs.
+
+The formal founding of AI is often dated to the 1956 Dartmouth Conference, organized by John McCarthy, Marvin Minsky, Nathaniel Rochester, and Claude Shannon. The proposal stated that every aspect of learning or any feature of intelligence could in principle be so precisely described that a machine could be made to simulate it. Early successes included the Logic Theorist, which proved mathematical theorems, and ELIZA, a program that simulated conversation using pattern matching.
+
+The 1960s and 1970s saw the development of expert systems, which encoded domain-specific knowledge as rules. MYCIN diagnosed bacterial infections, and DENDRAL identified chemical structures. However, these systems were brittle and difficult to scale, leading to a period known as the AI Winter during the 1970s and again in the late 1980s, when funding and interest declined due to unmet expectations.
+
+Statistical and probabilistic methods gained prominence in the 1990s. Machine learning algorithms moved from symbolic reasoning to data-driven approaches. Hidden Markov models improved speech recognition. Support vector machines and ensemble methods advanced classification accuracy. IBM's Deep Blue defeated world chess champion Garry Kasparov in 1997, demonstrating that specialized AI could match human expertise in constrained domains.
+
+The deep learning revolution began around 2012 when AlexNet, a convolutional neural network, dramatically outperformed traditional methods on the ImageNet image classification benchmark. Advances in GPU computing, large datasets, and algorithmic improvements fueled rapid progress. Recurrent neural networks and LSTMs improved sequence modeling for language and time series.
+
+The introduction of the Transformer architecture in 2017 transformed natural language processing. Pre-trained language models such as BERT, GPT, and their successors achieved remarkable performance across tasks including translation, summarization, and question answering. Large language models trained on billions of parameters demonstrated emergent capabilities that were not explicitly programmed.
+
+Today, AI research explores foundation models, multimodal learning, reinforcement learning from human feedback, and the alignment problem of ensuring AI systems act in accordance with human values. The field continues to accelerate, raising important questions about ethics, fairness, transparency, and the societal impact of increasingly capable systems.

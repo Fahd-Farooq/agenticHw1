@@ -1,0 +1,17 @@
+Introduction to Machine Learning
+
+Machine learning is a subfield of artificial intelligence that focuses on building systems capable of learning from data and improving their performance without being explicitly programmed. Rather than following rigid instructions, machine learning algorithms identify patterns in data and use those patterns to make predictions or decisions.
+
+There are three primary paradigms in machine learning. Supervised learning involves training a model on labeled data, where each input example is paired with a known output. Common supervised tasks include classification, where the model assigns inputs to discrete categories, and regression, where the model predicts continuous numerical values. Algorithms such as linear regression, decision trees, support vector machines, and neural networks are widely used in supervised settings.
+
+Unsupervised learning works with unlabeled data. The goal is to discover hidden structure, such as grouping similar data points into clusters or reducing the dimensionality of the feature space. K-means clustering, hierarchical clustering, and principal component analysis are classic unsupervised methods.
+
+Semi-supervised learning sits between the two, using a small amount of labeled data alongside a large pool of unlabeled data. This approach is practical when labeling is expensive or time-consuming.
+
+The machine learning workflow typically involves data collection, preprocessing, feature engineering, model selection, training, evaluation, and deployment. Evaluation metrics vary by task: accuracy, precision, recall, and F1-score are standard for classification, while mean squared error and R-squared are used for regression.
+
+Overfitting occurs when a model memorizes training data rather than generalizing to unseen examples. Techniques to combat overfitting include cross-validation, regularization (L1 and L2), early stopping, and dropout in neural networks. Underfitting happens when the model is too simple to capture the underlying pattern.
+
+Feature engineering, the process of selecting and transforming input variables, remains critical even in the age of deep learning. Domain knowledge often determines which features are most informative and how they should be represented.
+
+Machine learning has been applied across diverse domains including healthcare diagnostics, financial fraud detection, natural language understanding, autonomous vehicles, and recommendation systems. Its ability to extract actionable insights from large datasets has made it one of the most impactful technologies of the twenty-first century.

@@ -1,0 +1,15 @@
+Computer Vision Overview
+
+Computer vision is the field of artificial intelligence that trains machines to interpret and understand visual information from the world, including images and video. It draws on techniques from image processing, pattern recognition, and deep learning to replicate aspects of human visual perception.
+
+At the lowest level, images are represented as grids of pixel values. Grayscale images use a single intensity channel, while color images typically use three channels (red, green, blue). Classical image processing operations include filtering (blurring, sharpening), edge detection (Sobel, Canny), and morphological transformations (erosion, dilation). These operations often serve as preprocessing steps for higher-level vision tasks.
+
+Feature extraction was historically performed by hand-designed descriptors. SIFT (Scale-Invariant Feature Transform) detects keypoints and computes local gradient histograms that are robust to scale and rotation changes. HOG (Histogram of Oriented Gradients) was widely used for pedestrian detection. These methods have largely been replaced by learned features from convolutional neural networks.
+
+Convolutional neural networks (CNNs) have become the default architecture for most vision tasks. A CNN applies a series of learnable filters to an image, producing feature maps that capture edges, textures, and higher-level patterns in successive layers. Pooling layers reduce spatial dimensions, and fully connected layers produce the final output. Landmark architectures include LeNet, AlexNet, VGGNet, GoogLeNet, and ResNet, each introducing innovations such as deeper layers, inception modules, and skip connections.
+
+Object detection goes beyond classification by locating objects within an image and drawing bounding boxes around them. Two-stage detectors like Faster R-CNN generate region proposals before classifying them. Single-stage detectors like YOLO and SSD directly predict bounding boxes and class probabilities in one pass, offering faster inference.
+
+Image segmentation assigns a class label to every pixel. Semantic segmentation labels each pixel with a category (e.g., road, building, sky), while instance segmentation additionally distinguishes between different objects of the same class. U-Net and Mask R-CNN are popular architectures for segmentation tasks.
+
+Applications of computer vision span autonomous driving, medical imaging, facial recognition, industrial quality inspection, satellite image analysis, and augmented reality. The ongoing integration of vision with language models is enabling new multimodal capabilities such as image captioning and visual question answering.

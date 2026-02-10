@@ -1,0 +1,17 @@
+Computer Networking
+
+Computer networking is the practice of connecting computers and other devices to share resources and communicate. Networks form the foundation of the internet, cloud computing, and virtually all modern distributed systems.
+
+The OSI (Open Systems Interconnection) model divides network communication into seven layers: Physical, Data Link, Network, Transport, Session, Presentation, and Application. Each layer provides services to the layer above and uses services from the layer below. The TCP/IP model simplifies this into four layers: Network Access, Internet, Transport, and Application.
+
+At the Physical layer, data is transmitted as electrical signals, light pulses, or radio waves over various media including copper cables, fiber optics, and wireless channels. The Data Link layer handles framing, error detection (CRC), and media access control. Ethernet is the dominant wired LAN technology, while Wi-Fi (IEEE 802.11) is the standard for wireless LANs.
+
+The Network layer is responsible for routing packets from source to destination across multiple networks. The Internet Protocol (IP) provides addressing (IPv4 and IPv6) and fragmentation. Routers use routing protocols such as OSPF and BGP to build forwarding tables and determine optimal paths for packet delivery.
+
+The Transport layer provides end-to-end communication between applications. TCP (Transmission Control Protocol) offers reliable, ordered, connection-oriented delivery with flow control and congestion control. UDP (User Datagram Protocol) provides lightweight, connectionless delivery without guarantees, suitable for real-time applications like video streaming and gaming.
+
+The Application layer encompasses protocols that users interact with directly. HTTP and HTTPS power the World Wide Web. DNS translates domain names to IP addresses. SMTP handles email delivery. FTP and SFTP manage file transfers. SSH provides secure remote access.
+
+Network security addresses threats including eavesdropping, spoofing, denial of service, and man-in-the-middle attacks. Firewalls filter traffic based on rules. Encryption (TLS/SSL) protects data in transit. Virtual private networks (VPNs) create secure tunnels over public networks. Intrusion detection systems monitor for suspicious activity.
+
+Modern networking trends include software-defined networking (SDN), which decouples the control plane from the data plane, and network function virtualization (NFV), which replaces dedicated hardware appliances with software running on standard servers.

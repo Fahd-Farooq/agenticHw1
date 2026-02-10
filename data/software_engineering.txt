@@ -1,0 +1,17 @@
+Software Engineering Principles
+
+Software engineering is the disciplined application of engineering principles to the design, development, testing, and maintenance of software. It addresses the challenge of building reliable, scalable, and maintainable systems within budget and schedule constraints.
+
+The software development life cycle (SDLC) describes the phases a project goes through from conception to retirement. The Waterfall model follows a linear sequence: requirements, design, implementation, testing, deployment, and maintenance. Each phase must be completed before the next begins, which works well for projects with stable requirements but is inflexible when changes arise.
+
+Agile methodologies embrace change and deliver software incrementally. Scrum organizes work into sprints, typically two to four weeks long, each producing a potentially shippable increment. Key ceremonies include sprint planning, daily standups, sprint reviews, and retrospectives. Kanban visualizes work on a board and limits work in progress to improve flow. Extreme Programming (XP) emphasizes pair programming, test-driven development, and continuous integration.
+
+Requirements engineering captures what the system should do. Functional requirements describe specific behaviors and features. Non-functional requirements specify qualities such as performance, security, usability, and reliability. Use cases and user stories are common techniques for documenting requirements.
+
+Software design translates requirements into a blueprint for construction. Object-oriented design organizes code into classes and objects with encapsulation, inheritance, and polymorphism. Design patterns — such as Singleton, Observer, Factory, and Strategy — provide reusable solutions to recurring design problems. The SOLID principles (Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation, Dependency Inversion) guide the creation of flexible and maintainable class structures.
+
+Testing verifies that software behaves as expected. Unit tests validate individual functions or methods. Integration tests check interactions between components. System tests evaluate the complete application against requirements. Test-driven development writes tests before implementation code, ensuring every feature has coverage from the start.
+
+Version control systems like Git track changes to source code over time, enabling collaboration and safe experimentation through branching and merging. Continuous integration and continuous deployment (CI/CD) pipelines automate building, testing, and releasing software, reducing manual error and accelerating delivery.
+
+Code reviews, refactoring, and technical debt management are ongoing practices that maintain code quality throughout the software's lifetime.

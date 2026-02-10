@@ -1,0 +1,15 @@
+Fundamentals of Neural Networks
+
+Artificial neural networks are computational models inspired by the structure and function of biological neurons. They form the backbone of modern deep learning and have achieved state-of-the-art results across numerous domains including image recognition, speech processing, and game playing.
+
+A neural network consists of layers of interconnected nodes, or neurons. The simplest architecture is the feedforward network, which contains an input layer, one or more hidden layers, and an output layer. Each connection between neurons carries a weight, and each neuron applies an activation function to the weighted sum of its inputs. Common activation functions include the sigmoid, hyperbolic tangent (tanh), and rectified linear unit (ReLU).
+
+Training a neural network involves adjusting the weights to minimize a loss function that measures the difference between the network's predictions and the true labels. Backpropagation is the key algorithm for computing weight gradients. It applies the chain rule of calculus to propagate error signals backward from the output layer to earlier layers. An optimizer such as stochastic gradient descent, Adam, or RMSProp then updates the weights using these gradients.
+
+The universal approximation theorem states that a feedforward network with a single sufficiently wide hidden layer can approximate any continuous function to arbitrary precision. However, deeper networks tend to learn hierarchical representations more efficiently, which is one reason deep architectures often outperform shallow ones in practice.
+
+Regularization techniques help prevent overfitting. Dropout randomly deactivates neurons during training, forcing the network to learn redundant representations. Batch normalization stabilizes training by normalizing intermediate activations. Weight decay adds a penalty term to the loss function proportional to the magnitude of the weights.
+
+Convolutional neural networks specialize in spatial data such as images by using filters that detect local patterns. Recurrent neural networks handle sequential data by maintaining hidden states across time steps. Transformers, introduced in 2017, use self-attention mechanisms to model long-range dependencies without recurrence and have become the dominant architecture for language tasks.
+
+Choosing the right architecture, hyperparameters, and training strategy remains both an art and a science, often requiring extensive experimentation and computational resources.

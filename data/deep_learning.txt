@@ -1,0 +1,15 @@
+Deep Learning Architectures
+
+Deep learning is a subset of machine learning that uses neural networks with many layers to learn hierarchical representations of data. The depth of these networks allows them to capture increasingly abstract features, from simple edges in early layers to complex concepts in later layers.
+
+Convolutional Neural Networks (CNNs) are designed for processing grid-structured data such as images. A typical CNN alternates convolutional layers, which apply learnable filters to detect spatial patterns, with pooling layers, which downsample feature maps to reduce computation and increase translation invariance. Modern CNN architectures include ResNet, which introduced skip connections to enable training of networks with hundreds of layers, and EfficientNet, which systematically scales network width, depth, and resolution.
+
+Recurrent Neural Networks (RNNs) process sequential data by maintaining a hidden state that is updated at each time step. Standard RNNs suffer from the vanishing gradient problem, which makes it difficult to learn long-range dependencies. Long Short-Term Memory (LSTM) networks address this with gating mechanisms that control the flow of information: the forget gate, input gate, and output gate. Gated Recurrent Units (GRUs) offer a simplified alternative with comparable performance.
+
+The Transformer architecture, introduced in the paper "Attention Is All You Need," relies entirely on self-attention mechanisms rather than recurrence. Self-attention computes the relevance of each element in a sequence to every other element, enabling parallel processing and effective modeling of long-range dependencies. The Transformer consists of an encoder and decoder, each composed of stacked layers of multi-head attention and feedforward networks.
+
+Generative models create new data samples that resemble the training distribution. Generative Adversarial Networks (GANs) train a generator and discriminator in a minimax game: the generator creates synthetic samples while the discriminator attempts to distinguish them from real data. Variational Autoencoders (VAEs) learn a probabilistic latent space and generate samples by decoding random points from this space. Diffusion models iteratively denoise random noise to produce high-quality images and have recently achieved state-of-the-art results in image synthesis.
+
+Transfer learning leverages models pre-trained on large datasets and fine-tunes them for specific tasks with limited data. This approach has dramatically reduced the amount of labeled data needed for many applications and has become standard practice in both vision and language.
+
+Training deep networks requires careful attention to learning rate schedules, batch size, data augmentation, and hardware utilization. Distributed training across multiple GPUs or TPUs is essential for training the largest models within practical time frames.

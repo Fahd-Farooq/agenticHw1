@@ -1,0 +1,33 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Vector store artifacts (regenerated at runtime)
+Vector_Store/faiss_index/
+Vector_Store/chroma_db/
+
+# Embeddings cache
+embeddings/*.bin
+embeddings/*.npy
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+# Claude documentation
+CLAUDE.md
