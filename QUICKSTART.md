@@ -24,6 +24,7 @@ Activate it:
   ```
 - **macOS / Linux:**
   ```
+
   source venv/bin/activate
   ```
 
@@ -45,8 +46,8 @@ Or run Streamlit directly:
 
 ```bash
 streamlit run app/gui.py
-run this
 ```
+run the streamlit command
 
 The app will open in your browser at `http://localhost:8501`.
 
