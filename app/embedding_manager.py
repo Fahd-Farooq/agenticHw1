@@ -1,7 +1,8 @@
 import os
 import shutil
 from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_community.vectorstores import FAISS, Chroma
+from langchain_community.vectorstores import FAISS
+from langchain_chroma import Chroma
 
 
 def create_embeddings(model_name):
